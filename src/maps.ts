@@ -13,7 +13,6 @@ interface KeyCodeNumbers {
 // TODO: allow middle click to control rotation and pitch
 class MapsWASD {
     private keyMappings: KeyMappings;
-    private isActive: boolean;
 
     constructor() {
         this.keyMappings = {
@@ -22,7 +21,6 @@ class MapsWASD {
             's': 'ArrowDown',
             'd': 'ArrowRight'
         };
-        this.isActive = false;
         this.init();
     }
 
@@ -35,8 +33,6 @@ class MapsWASD {
     }
 
     private setupKeyListeners(): void {
-        console.log('Maps WASD: Setting up keyboard listeners');
-        
         document.addEventListener('keydown', (event: KeyboardEvent) => {
             this.handleKeyDown(event);
         }, true);
@@ -45,13 +41,12 @@ class MapsWASD {
             this.handleKeyUp(event);
         }, true);
         
-        this.isActive = true;
+        console.log('Maps WASD: Keyboard listeners ready');
     }
 
     private handleKeyDown(event: KeyboardEvent): void {
         const key = event.key.toLowerCase();
-        console.log('Maps WASD: keydown event', event.key);
-        
+
         if (!this.keyMappings[key]) {
             return;
         }
@@ -68,8 +63,7 @@ class MapsWASD {
 
     private handleKeyUp(event: KeyboardEvent): void {
         const key = event.key.toLowerCase();
-        console.log('Maps WASD: keyup event', key);
-        
+
         if (!this.keyMappings[key]) {
             return;
         }
@@ -95,10 +89,9 @@ class MapsWASD {
 
     private simulateArrowKey(arrowKey: string, eventType: 'keydown' | 'keyup'): void {
         const mapContainer = this.findMapContainer();
-        console.log('Maps WASD: Simulating arrow key to', arrowKey, eventType, mapContainer);
+
         
         if (!mapContainer) {
-            console.warn('Maps WASD: Could not find map container');
             return;
         }
 
@@ -126,7 +119,6 @@ class MapsWASD {
             const element = document.querySelector(selector);
             // If the parent element of the canvas has aria-label="Street View" then skip for targeting
             if (element && element.parentElement?.getAttribute('aria-label') !== 'Street View') {
-                console.log('Maps WASD: Found map container using selector:', selector);
                 return element;
             }
         }
@@ -152,20 +144,6 @@ class MapsWASD {
             'ArrowRight': 39
         };
         return codes[arrowKey] || 0;
-    }
-
-    public isEnabled(): boolean {
-        return this.isActive;
-    }
-
-    public disable(): void {
-        this.isActive = false;
-        console.log('Maps WASD: Disabled');
-    }
-
-    public enable(): void {
-        this.isActive = true;
-        console.log('Maps WASD: Enabled');
     }
 }
 
