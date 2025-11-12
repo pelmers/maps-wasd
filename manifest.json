@@ -8,7 +8,7 @@
         {
             "matches": [
                 "*://google.com/maps*",
-                "*://www.google.com/maps*", 
+                "*://www.google.com/maps*",
                 "*://maps.google.com/*",
                 "*://google.co.uk/maps*",
                 "*://www.google.co.uk/maps*",
@@ -158,9 +158,7 @@
                 "*://www.google.ee/maps*",
                 "*://maps.google.ee/*"
             ],
-            "js": [
-                "./maps.js"
-            ],
+            "js": ["./maps.js"],
             "all_frames": false,
             "run_at": "document_idle"
         }

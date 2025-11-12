@@ -16,31 +16,41 @@ class MapsWASD {
 
     constructor() {
         this.keyMappings = {
-            'w': 'ArrowUp',
-            'a': 'ArrowLeft',
-            's': 'ArrowDown',
-            'd': 'ArrowRight'
+            w: 'ArrowUp',
+            a: 'ArrowLeft',
+            s: 'ArrowDown',
+            d: 'ArrowRight',
         };
         this.init();
     }
 
     private init(): void {
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => this.setupKeyListeners());
+            document.addEventListener('DOMContentLoaded', () =>
+                this.setupKeyListeners(),
+            );
         } else {
             this.setupKeyListeners();
         }
     }
 
     private setupKeyListeners(): void {
-        document.addEventListener('keydown', (event: KeyboardEvent) => {
-            this.handleKeyDown(event);
-        }, true);
-        
-        document.addEventListener('keyup', (event: KeyboardEvent) => {
-            this.handleKeyUp(event);
-        }, true);
-        
+        document.addEventListener(
+            'keydown',
+            (event: KeyboardEvent) => {
+                this.handleKeyDown(event);
+            },
+            true,
+        );
+
+        document.addEventListener(
+            'keyup',
+            (event: KeyboardEvent) => {
+                this.handleKeyUp(event);
+            },
+            true,
+        );
+
         console.log('Maps WASD: Keyboard listeners ready');
     }
 
@@ -55,10 +65,14 @@ class MapsWASD {
         if (this.isInputElementOrStreetviewFocused(target)) {
             return;
         }
+        const mapContainer = this.findMapContainer();
+        if (!mapContainer) {
+            return;
+        }
 
         event.preventDefault();
         event.stopPropagation();
-        this.simulateArrowKey(this.keyMappings[key], 'keydown');
+        this.simulateArrowKey(mapContainer, this.keyMappings[key], 'keydown');
     }
 
     private handleKeyUp(event: KeyboardEvent): void {
@@ -73,35 +87,39 @@ class MapsWASD {
             return;
         }
 
+        const mapContainer = this.findMapContainer();
+        if (!mapContainer) {
+            return;
+        }
         event.preventDefault();
         event.stopPropagation();
-        this.simulateArrowKey(this.keyMappings[key], 'keyup');
+        this.simulateArrowKey(mapContainer, this.keyMappings[key], 'keyup');
     }
 
     private isInputElementOrStreetviewFocused(element: Element): boolean {
         const inputTypes = ['INPUT', 'TEXTAREA', 'SELECT'];
-        const isStreetViewFocused = document.activeElement?.closest('[aria-label="Street View"]') !== null;
-        return inputTypes.indexOf(element.tagName) !== -1 ||
+        const isStreetViewFocused =
+            document.activeElement?.closest('[aria-label="Street View"]') !== null;
+        return (
+            inputTypes.indexOf(element.tagName) !== -1 ||
             (element as HTMLElement).contentEditable === 'true' ||
             (element as any).isContentEditable ||
-            isStreetViewFocused;
+            isStreetViewFocused
+        );
     }
 
-    private simulateArrowKey(arrowKey: string, eventType: 'keydown' | 'keyup'): void {
-        const mapContainer = this.findMapContainer();
-
-        
-        if (!mapContainer) {
-            return;
-        }
-
+    private simulateArrowKey(
+        mapContainer: Element,
+        arrowKey: string,
+        eventType: 'keydown' | 'keyup',
+    ): void {
         const keyEvent = new KeyboardEvent(eventType, {
             key: arrowKey,
             code: this.getKeyCode(arrowKey),
             keyCode: this.getKeyCodeNumber(arrowKey),
             which: this.getKeyCodeNumber(arrowKey),
             bubbles: true,
-            cancelable: true
+            cancelable: true,
         });
 
         mapContainer.dispatchEvent(keyEvent);
@@ -118,7 +136,10 @@ class MapsWASD {
         for (const selector of selectors) {
             const element = document.querySelector(selector);
             // If the parent element of the canvas has aria-label="Street View" then skip for targeting
-            if (element && element.parentElement?.getAttribute('aria-label') !== 'Street View') {
+            if (
+                element &&
+                element.parentElement?.getAttribute('aria-label') !== 'Street View'
+            ) {
                 return element;
             }
         }
@@ -128,23 +149,26 @@ class MapsWASD {
 
     private getKeyCode(arrowKey: string): string {
         const codes: KeyCodes = {
-            'ArrowUp': 'ArrowUp',
-            'ArrowDown': 'ArrowDown',
-            'ArrowLeft': 'ArrowLeft',
-            'ArrowRight': 'ArrowRight'
+            ArrowUp: 'ArrowUp',
+            ArrowDown: 'ArrowDown',
+            ArrowLeft: 'ArrowLeft',
+            ArrowRight: 'ArrowRight',
         };
         return codes[arrowKey] || arrowKey;
     }
 
     private getKeyCodeNumber(arrowKey: string): number {
         const codes: KeyCodeNumbers = {
-            'ArrowUp': 38,
-            'ArrowDown': 40,
-            'ArrowLeft': 37,
-            'ArrowRight': 39
+            ArrowUp: 38,
+            ArrowDown: 40,
+            ArrowLeft: 37,
+            ArrowRight: 39,
         };
         return codes[arrowKey] || 0;
     }
 }
 
-new MapsWASD();
+const url = window.location.toString();
+if (url.indexOf('google') !== -1 && url.indexOf('maps') !== -1) {
+    new MapsWASD();
+}
