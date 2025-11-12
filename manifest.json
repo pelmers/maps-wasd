@@ -1,0 +1,25 @@
+{
+    "manifest_version": 3,
+    "name": "Maps WASD",
+    "description": "Add WASD controls to Google Maps",
+    "author": "Peter Elmers",
+    "version": "1.0.0",
+    "content_scripts": [
+        {
+            "matches": [
+                "*://google.com/maps*",
+                "*://www.google.com/maps*", 
+                "*://maps.google.com/*"
+            ],
+            "js": [
+                "./maps.js"
+            ],
+            "all_frames": false,
+            "run_at": "document_idle"
+        }
+    ],
+    "icons": {
+        "48": "data/icon48.png",
+        "64": "data/icon64.png"
+    }
+}

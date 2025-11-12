@@ -1,0 +1,22 @@
+{
+  "name": "maps-wasd",
+  "version": "1.0.0",
+  "author": "Peter Elmers <peter.elmers@yahoo.com>",
+  "license": "MIT",
+  "description": "Add WASD controls to Google Maps",
+  "scripts": {
+    "dev": "webpack --mode development --watch",
+    "build": "webpack --mode production",
+    "dist": "npm run build && npm run package",
+    "package": "cd dist && zip -r ../maps-wasd-extension.zip .",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.254",
+    "copy-webpack-plugin": "^12.0.2",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  }
+}
